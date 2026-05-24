@@ -1,0 +1,33 @@
+{
+  "buildCommand": "npm run site:build",
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/", "destination": "/static/site/Homepage.html" },
+    { "source": "/home", "destination": "/static/site/Homepage.html" },
+    { "source": "/platform", "destination": "/static/site/Platform.html" },
+    { "source": "/pricing", "destination": "/static/site/Pricing.html" },
+    { "source": "/apis", "destination": "/static/site/APIs.html" },
+    { "source": "/compliance", "destination": "/static/site/Compliance.html" },
+    { "source": "/prism", "destination": "/static/site/Prism.html" }
+  ],
+  "headers": [
+    {
+      "source": "/static/site/dist/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/static/site/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ]
+}
