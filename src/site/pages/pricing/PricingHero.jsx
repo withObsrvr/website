@@ -6,9 +6,9 @@ export function PricingHero() {
       <div className="container">
         <div className="pricing-intro">
           <span className="eyebrow" style={{marginBottom: '20px', display: 'inline-block'}}>Pricing</span>
-          <h1>Transparent pricing. No hidden enterprise tiers.</h1>
+          <h1>Pick a plan. Get Stellar data. Don't think about infrastructure.</h1>
           <p className="lead" style={{textAlign: 'center'}}>
-            Usage-based for early builders. Flat-rate for teams running at scale. Managed plans include processor development. Every tier reads from the same platform.
+            Same API surface on every tier. Start small, upgrade when your scale demands it, and bring us in when you want Obsrvr to operate the data layer for you.
           </p>
         </div>
       </div>

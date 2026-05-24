@@ -7,7 +7,6 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"time"
 )
 
 func main() {
@@ -30,6 +29,8 @@ func main() {
 		"/Compliance.html": "Compliance.html",
 		"/prism":           "Prism.html",
 		"/Prism.html":      "Prism.html",
+		"/contact":         "Contact.html",
+		"/Contact.html":    "Contact.html",
 	}
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -43,16 +44,6 @@ func main() {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		fmt.Fprint(w, `<div class="rounded-xl border border-obsrvr-teal/20 bg-obsrvr-teal/10 p-4 text-sm text-obsrvr-ink"><strong>Overview requested.</strong> We’ll send the compliance product brief and a sample lineage export.</div>`)
 	})
-	mux.HandleFunc("/contact", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-			return
-		}
-		time.Sleep(150 * time.Millisecond)
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		fmt.Fprint(w, `<div class="rounded-xl border border-obsrvr-teal/20 bg-white p-5 shadow-sm"><h3 class="text-lg font-semibold text-obsrvr-ink">Thanks — demo request received.</h3><p class="mt-2 text-sm text-obsrvr-muted">We’ll follow up with times for a 30-minute walkthrough.</p></div>`)
-	})
-
 	addr := ":8080"
 	if v := os.Getenv("ADDR"); v != "" {
 		addr = v

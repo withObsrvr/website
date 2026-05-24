@@ -27,18 +27,18 @@ export function PlatformAccess() {
             <div className="pa-head"><span className="pa-kind">REST</span><span className="pa-name">API endpoints</span></div>
             <p>Versioned, OpenAPI-specified REST endpoints. Authentication, rate limits, and pagination that behave like every other API your team uses.</p>
             <div className="pa-code">
-              <pre><code><span className="k-sql">GET</span> /v1/accounts/<span className="s-sql">{'{address}'}</span>/transfers{"\n"}
-{"  "}?asset=USDC{"\n"}
-{"  "}&amp;since=<span className="s-sql">2026-04-01</span>{"\n"}
+              <pre><code><span className="k-sql">GET</span> /api/v1/silver/transfers{"\n"}
+{"  "}?from_account=<span className="s-sql">{'{address}'}</span>{"\n"}
+{"  "}&amp;asset_code=USDC{"\n"}
+{"  "}&amp;start_time=<span className="s-sql">2026-04-01T00:00:00Z</span>{"\n"}
 {"  "}&amp;cursor=...{"\n"}{"\n"}
 <span className="k-sql">Response 200</span>{"\n"}
-{"  "}200 transfers · next_cursor{"\n"}
-{"  "}content-type: application/json</code></pre>
+{"  "}{"{"} transfers, count, has_more, cursor, _meta {"}"}</code></pre>
             </div>
           </div>
           <div className="plat-access">
-            <div className="pa-head"><span className="pa-kind">MCP</span><span className="pa-name">Agentic access</span></div>
-            <p>An MCP server exposing Stellar data as structured tools for LLM agents. Token balances, transaction history, contract analytics — callable from Claude, ChatGPT, or your own agent stack.</p>
+            <div className="pa-head"><span className="pa-kind">MCP</span><span className="pa-name">Agentic access beta</span></div>
+            <p>An MCP server exposing Stellar data as structured tools for LLM agents. The server is in beta and available for early testing with teams exploring agentic workflows.</p>
             <div className="pa-code">
               <pre><code><span className="k-sql">tool</span> obsrvr_interpret_tx({"\n"}
 {"  "}hash: <span className="s-sql">"abc…9f4e"</span>{"\n"}

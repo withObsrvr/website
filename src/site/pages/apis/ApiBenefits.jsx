@@ -27,7 +27,7 @@ export function ApiBenefits() {
           <div className="benefit">
             <div className="num">04</div>
             <h4>Built for integration</h4>
-            <p>OpenAPI specs, SDKs, and an MCP server for agentic use cases.</p>
+            <p>OpenAPI specs, SDKs, and an MCP server beta for agentic use cases.</p>
           </div>
         </div>
       </div>

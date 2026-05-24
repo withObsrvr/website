@@ -30,11 +30,11 @@
     "links": [
       { "title": "Platform", "href": "/platform", "activeKey": "platform" },
       { "title": "Pricing", "href": "/pricing", "activeKey": "pricing" },
-      { "title": "Docs", "href": "#docs", "activeKey": "docs" }
+      { "title": "Docs", "href": "https://docs.withobsrvr.com", "activeKey": "docs" }
     ],
     "actions": [
-      { "title": "Sign in", "href": "#signin", "className": "btn btn-tertiary", "style": "small" },
-      { "title": "Contact sales", "href": "#contact", "className": "btn btn-primary btn-sm" }
+      { "title": "Sign in", "href": "https://console.withobsrvr.com", "className": "btn btn-tertiary", "style": "small" },
+      { "title": "Contact sales", "href": "/contact", "className": "btn btn-primary btn-sm" }
     ]
   },
   "footer": {
@@ -53,22 +53,21 @@
         "links": [
           { "title": "About", "href": "#about" },
           { "title": "Pricing", "href": "/pricing" },
-          { "title": "Contact", "href": "#contact" }
+          { "title": "Contact", "href": "/contact" }
         ]
       },
       {
         "title": "Developers",
         "links": [
-          { "title": "Docs", "href": "#docs" },
-          { "title": "API reference", "href": "#api-ref" },
+          { "title": "Docs", "href": "https://docs.withobsrvr.com" },
+          { "title": "API reference", "href": "https://docs.withobsrvr.com/docs/lake/api/overview" },
           { "title": "nebu", "href": "https://nebu.withobsrvr.com" },
-          { "title": "MCP server", "href": "#mcp" }
+          { "title": "MCP server beta", "href": "#mcp" }
         ]
       },
       {
         "title": "Resources",
         "links": [
-          { "title": "Lake whitepaper", "href": "#whitepaper" },
           { "title": "Changelog", "href": "#changelog" },
           { "title": "Status", "href": "#status" },
           { "title": "Legal", "href": "#legal" }

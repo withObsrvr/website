@@ -29,7 +29,7 @@ export function PlatformScale() {
               <div className="pss-s">typical mainnet throughput · peaks to 410/s</div>
             </div>
             <div className="pss">
-              <div className="pss-num">99.9<span className="unit">%</span></div>
+              <div className="pss-num">99<span className="unit">%</span></div>
               <div className="pss-k">API availability SLA</div>
               <div className="pss-s">on Managed and BYOC tiers</div>
             </div>

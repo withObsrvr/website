@@ -17,23 +17,23 @@ export function BuiltOn() {
           <div className="api-stack-mini">
             <div className="endpoint">
               <span className="verb">GET</span>
-              <span className="path">/api/v1/transactions/{'{'}hash{'}'}/interpret</span>
+              <span className="path">/api/v1/silver/tx/{'{'}hash{'}'}/semantic</span>
             </div>
             <div className="endpoint">
               <span className="verb">GET</span>
-              <span className="path">/api/v1/contracts/{'{'}id{'}'}/analytics</span>
+              <span className="path">/api/v1/silver/contracts/{'{'}id{'}'}/analytics</span>
             </div>
             <div className="endpoint">
               <span className="verb">GET</span>
-              <span className="path">/api/v1/accounts/{'{'}address{'}'}/transfers</span>
+              <span className="path">/api/v1/silver/transfers?from_account={'{'}address{'}'}</span>
             </div>
             <div className="endpoint">
               <span className="verb">GET</span>
-              <span className="path">/api/v1/events?protocol=soroswap</span>
+              <span className="path">/api/v1/silver/events?source_type=soroban</span>
             </div>
             <div className="endpoint">
               <span className="verb">GET</span>
-              <span className="path">/api/v1/tokens/{'{'}asset{'}'}/holders</span>
+              <span className="path">/api/v1/silver/assets/{'{'}asset{'}'}/holders</span>
             </div>
           </div>
         </div>

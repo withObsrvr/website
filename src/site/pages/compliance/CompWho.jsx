@@ -7,10 +7,11 @@ export function CompWho() {
         <span className="eyebrow">Built for financial services</span>
         <h2 className="h2" style={{margin: '20px 0 16px'}}>Compliance-first, not developer-first.</h2>
         <p className="lead">
-          Obsrvr Compliance speaks the vocabulary of AML officers, not engineers. The workflows, exports, and alerts are built for teams with regulatory oversight.
+          Obsrvr speaks the vocabulary of AML officers, not engineers. We're designing workflows and exports for teams with regulatory oversight, not general-purpose data tools repurposed for compliance.
         </p>
       </div>
-      <div className="comp-who-list">
+      <div className="comp-who-list" aria-label="Who this is for">
+        <span className="eyebrow coral">Who this is for</span>
         {[
           "AML and compliance officers at stablecoin issuers",
           "On-ramp and exchange compliance teams operating on Stellar",

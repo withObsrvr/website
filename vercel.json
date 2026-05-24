@@ -8,7 +8,8 @@
     { "source": "/pricing", "destination": "/static/site/Pricing.html" },
     { "source": "/apis", "destination": "/static/site/APIs.html" },
     { "source": "/compliance", "destination": "/static/site/Compliance.html" },
-    { "source": "/prism", "destination": "/static/site/Prism.html" }
+    { "source": "/prism", "destination": "/static/site/Prism.html" },
+    { "source": "/contact", "destination": "/static/site/Contact.html" }
   ],
   "headers": [
     {

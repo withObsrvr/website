@@ -6,13 +6,13 @@ export function CompWhy() {
       <div className="container">
         <div style={{maxWidth: '680px'}}>
           <span className="eyebrow">Why Obsrvr for compliance</span>
-          <h2 className="h2" style={{marginTop: '16px'}}>Stellar-native depth. Complete lineage. Direct access.</h2>
+          <h2 className="h2" style={{marginTop: '16px'}}>Stellar-native depth, complete lineage, direct access.</h2>
         </div>
         <div className="differs">
           <div className="differ">
             <span className="eyebrow coral">01 · Stellar-native</span>
             <h4>Built for Stellar, not retrofitted.</h4>
-            <p>Generalist blockchain analytics treat Stellar as a footnote. Obsrvr understands Soroban, SEP-41, CAP-67, and the specific patterns issuers actually face.</p>
+            <p>Generalist blockchain analytics treat Stellar as a footnote. Obsrvr understands Soroban, SEP-41, CAP-67, and the specific patterns stablecoin issuers actually face.</p>
           </div>
           <div className="differ">
             <span className="eyebrow coral">02 · Complete lineage</span>

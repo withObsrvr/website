@@ -8,7 +8,7 @@ export function PrismCta() {
         <p>Prism is free to use at prism.withobsrvr.com. API access is available through early access.</p>
         <div className="hero-cta">
           <a href="https://prism.withobsrvr.com" className="btn btn-primary">Open Prism ↗</a>
-          <a href="#contact" className="btn btn-secondary">Request API access</a>
+          <a href="/contact" className="btn btn-secondary">Request API access</a>
         </div>
       </div>
     </section>

@@ -46,19 +46,28 @@ export function ApiProducts() {
           title="Turn any Stellar transaction into a human-readable summary."
           body="Works for classic payments, Soroban contract calls, multi-asset swaps, and cross-contract interactions. Confidence scored, protocol tagged."
           verb="GET"
-          path="/api/v1/transactions/{hash}/interpret"
+          path="/api/v1/silver/tx/{hash}/semantic"
           codeTitle="Response · application/json"
           who="Wallets showing transaction history. Tax tools reconstructing cost basis. Portfolio dashboards tracking activity."
         >
 {`{
-  `}<span className="k">"summary"</span>{`:    `}<span className="s">"Alice swapped 100 USDC for 412 XLM on Soroswap"</span>{`,
-  `}<span className="k">"actor"</span>{`:      `}<span className="s">"GABC...7F9A"</span>{`,
-  `}<span className="k">"action"</span>{`:     `}<span className="s">"swap"</span>{`,
-  `}<span className="k">"protocol"</span>{`:   `}<span className="s">"soroswap"</span>{`,
-  `}<span className="k">"assets_in"</span>{`:  [{ `}<span className="k">"code"</span>{`: `}<span className="s">"USDC"</span>{`, `}<span className="k">"amount"</span>{`: `}<span className="s">"100"</span>{` }],
-  `}<span className="k">"assets_out"</span>{`: [{ `}<span className="k">"code"</span>{`: `}<span className="s">"XLM"</span>{`,  `}<span className="k">"amount"</span>{`: `}<span className="s">"412"</span>{` }],
-  `}<span className="k">"ledger"</span>{`:     `}<span className="n">55812406</span>{`,
-  `}<span className="k">"confidence"</span>{`: `}<span className="n">0.98</span>{`
+  `}<span className="k">"transaction"</span>{`: {
+    `}<span className="k">"tx_hash"</span>{`: `}<span className="s">"abc...9f4e"</span>{`,
+    `}<span className="k">"ledger_sequence"</span>{`: `}<span className="n">55812406</span>{`,
+    `}<span className="k">"successful"</span>{`: `}<span className="n">true</span>{`
+  },
+  `}<span className="k">"classification"</span>{`: {
+    `}<span className="k">"tx_type"</span>{`: `}<span className="s">"swap"</span>{`,
+    `}<span className="k">"confidence"</span>{`: `}<span className="s">"high"</span>{`
+  },
+  `}<span className="k">"assets"</span>{`: {
+    `}<span className="k">"sent"</span>{`: { `}<span className="k">"amount"</span>{`: `}<span className="s">"100"</span>{`, `}<span className="k">"asset"</span>{`: `}<span className="s">"USDC"</span>{` },
+    `}<span className="k">"received"</span>{`: { `}<span className="k">"amount"</span>{`: `}<span className="s">"412"</span>{`, `}<span className="k">"asset"</span>{`: `}<span className="s">"XLM"</span>{` }
+  },
+  `}<span className="k">"legacy_summary"</span>{`: {
+    `}<span className="k">"description"</span>{`: `}<span className="s">"Swap 100 USDC for 412 XLM"</span>{`,
+    `}<span className="k">"type"</span>{`: `}<span className="s">"swap"</span>{`
+  }
 }`}
         </ApiBlock>
 
@@ -67,18 +76,17 @@ export function ApiProducts() {
           title="Current and historical token state for any address."
           body="Classic assets, Soroban tokens, and SEP-41 tokens unified in one response. Point-in-time queries and transfer history included."
           verb="GET"
-          path="/api/v1/accounts/{address}/balances"
+          path="/api/v1/silver/accounts/{id}/balances"
           codeTitle="Response · application/json"
           who="Wallets, portfolio trackers, DeFi dashboards, tax reporting tools."
         >
 {`{
-  `}<span className="k">"address"</span>{`: `}<span className="s">"GABC...7F9A"</span>{`,
-  `}<span className="k">"as_of_ledger"</span>{`: `}<span className="n">55812406</span>{`,
+  `}<span className="k">"account_id"</span>{`: `}<span className="s">"GABC...7F9A"</span>{`,
   `}<span className="k">"balances"</span>{`: [
-    { `}<span className="k">"code"</span>{`: `}<span className="s">"XLM"</span>{`,  `}<span className="k">"kind"</span>{`: `}<span className="s">"native"</span>{`,    `}<span className="k">"amount"</span>{`: `}<span className="s">"1204.8821"</span>{` },
-    { `}<span className="k">"code"</span>{`: `}<span className="s">"USDC"</span>{` , `}<span className="k">"kind"</span>{`: `}<span className="s">"classic"</span>{`,   `}<span className="k">"amount"</span>{`: `}<span className="s">"312.00"</span>{`   },
-    { `}<span className="k">"code"</span>{`: `}<span className="s">"AQUA"</span>{` , `}<span className="k">"kind"</span>{`: `}<span className="s">"sep41"</span>{`,     `}<span className="k">"amount"</span>{`: `}<span className="s">"48000.00"</span>{` }
-  ]
+    { `}<span className="k">"asset_type"</span>{`: `}<span className="s">"native"</span>{`, `}<span className="k">"asset_code"</span>{`: `}<span className="s">"XLM"</span>{`,  `}<span className="k">"balance"</span>{`: `}<span className="s">"1204.8821"</span>{` },
+    { `}<span className="k">"asset_type"</span>{`: `}<span className="s">"credit_alphanum4"</span>{`, `}<span className="k">"asset_code"</span>{`: `}<span className="s">"USDC"</span>{`, `}<span className="k">"balance"</span>{`: `}<span className="s">"312.00"</span>{` }
+  ],
+  `}<span className="k">"total_balances"</span>{`: `}<span className="n">2</span>{`
 }`}
         </ApiBlock>
 
@@ -87,18 +95,20 @@ export function ApiProducts() {
           title="Soroban contract analytics: calls, functions, and usage."
           body="Call graphs, function-level metrics, caller/callee relationships, and historical usage patterns for any contract on Stellar."
           verb="GET"
-          path="/api/v1/contracts/{id}/analytics?period=24h"
+          path="/api/v1/silver/contracts/{id}/analytics"
           codeTitle="Response · application/json"
           who="Protocol teams monitoring their own contracts. Explorers. Analytics tools building DeFi dashboards."
         >
 {`{
-  `}<span className="k">"contract"</span>{`: `}<span className="s">"CCDC...4E21"</span>{`,
-  `}<span className="k">"period"</span>{`:   `}<span className="s">"24h"</span>{`,
-  `}<span className="k">"calls"</span>{`:    `}<span className="n">18420</span>{`,
-  `}<span className="k">"unique_callers"</span>{`: `}<span className="n">742</span>{`,
+  `}<span className="k">"contract_id"</span>{`: `}<span className="s">"CCDC...4E21"</span>{`,
+  `}<span className="k">"stats"</span>{`: {
+    `}<span className="k">"total_calls_as_callee"</span>{`: `}<span className="n">18420</span>{`,
+    `}<span className="k">"unique_callers"</span>{`: `}<span className="n">742</span>{`
+  },
+  `}<span className="k">"success_rate"</span>{`: `}<span className="n">0.997</span>{`,
   `}<span className="k">"top_functions"</span>{`: [
-    { `}<span className="k">"name"</span>{`: `}<span className="s">"swap"</span>{`,      `}<span className="k">"calls"</span>{`: `}<span className="n">9120</span>{` },
-    { `}<span className="k">"name"</span>{`: `}<span className="s">"add_liquidity"</span>{`, `}<span className="k">"calls"</span>{`: `}<span className="n">3201</span>{` }
+    { `}<span className="k">"name"</span>{`: `}<span className="s">"swap"</span>{`, `}<span className="k">"count"</span>{`: `}<span className="n">9120</span>{`, `}<span className="k">"calls_24h"</span>{`: `}<span className="n">418</span>{` },
+    { `}<span className="k">"name"</span>{`: `}<span className="s">"add_liquidity"</span>{`, `}<span className="k">"count"</span>{`: `}<span className="n">3201</span>{` }
   ]
 }`}
         </ApiBlock>

@@ -14,7 +14,7 @@ export function PlatformDeploy() {
             <h4>Obsrvr hosts the whole stack.</h4>
             <p>Fastest path to production. You call the APIs and query the lake; we run ingestion, storage, and the semantic layer.</p>
             <ul className="pd-ul">
-              <li>Multi-region, 99.9% SLA</li>
+              <li>Multi-region, 99% SLA</li>
               <li>Shared lake, dedicated API keys</li>
               <li>Flat-rate or usage-based pricing</li>
             </ul>
@@ -28,7 +28,7 @@ export function PlatformDeploy() {
             <ul className="pd-ul">
               <li>Dedicated lake in your VPC</li>
               <li>SSO, audit logs, custom retention</li>
-              <li>99.9% SLA, Obsrvr on-call</li>
+              <li>99% SLA, Obsrvr on-call</li>
             </ul>
             <span className="pd-fit">Best for compliance, financial services, regulated issuers.</span>
           </div>

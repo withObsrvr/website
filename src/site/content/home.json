@@ -9,8 +9,8 @@
   "hero": {
     "eyebrow": "Now in early access · SCF #42",
     "ctas": [
-      { "title": "Request access", "href": "#contact", "className": "btn btn-primary" },
-      { "title": "View documentation", "href": "#docs", "className": "btn btn-secondary" }
+      { "title": "Request access", "href": "/contact", "className": "btn btn-primary" },
+      { "title": "View documentation", "href": "https://docs.withobsrvr.com", "className": "btn btn-secondary" }
     ],
     "band": ["Powering Prism", "Built on Stellar", "SCF-funded", "Based in Ohio"]
   },

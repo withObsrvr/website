@@ -83,9 +83,9 @@ Obsrvr Lake delivers structured Stellar data as SQL-queryable tables and APIs. T
 
 **Audit-ready stablecoin flow intelligence.**
 
-Track USDC, EURC, and issuer-controlled assets across Stellar with full lineage, counterparty analysis, and sanctions screening. Built for AML officers at issuers, exchanges, and on-ramps.
+We're working with compliance teams to define audit-ready stablecoin data workflows for Stellar. If you're responsible for AML, reporting, or regulatory analysis, we'd like to hear what you need.
 
-[ Explore Compliance →](/products/compliance)
+[ Join the compliance waitlist →](/products/compliance)
 
 ---
 
@@ -110,7 +110,7 @@ Prism makes Stellar and Soroban transactions human-readable. Accounts, contracts
 
 **One platform underneath every product.**
 
-Obsrvr is the data backbone for Stellar. We ingest every ledger, decode every Soroban event, and maintain canonical tables for accounts, transactions, tokens, and contracts. Prism, the APIs, and the compliance products are all surfaces on top of this single platform.
+Obsrvr is the data backbone for Stellar. We ingest every ledger, decode every Soroban event, and maintain canonical tables for accounts, transactions, tokens, and contracts. Prism, the APIs, and our compliance research are all surfaces on top of this single platform.
 
 Four-column feature grid (terse, icon + headline + one sentence):
 
@@ -155,7 +155,7 @@ Subhead paragraph: Obsrvr's data products are designed to be integrated in an af
 
 Three developer entry points:
 
-- **APIs** — REST endpoints for accounts, transactions, transfers, and contract events. [API reference →]
+- **APIs** — REST endpoints for accounts, transactions, transfers, and contract events. [API reference →](https://docs.withobsrvr.com/docs/lake/api/overview)
 - **nebu** — Open-source CLI for streaming Stellar data through Unix pipes. [Explore nebu →](https://nebu.withobsrvr.com)
 - **MCP server** — Built for AI agents that need structured Stellar data. [MCP docs →]
 
@@ -173,7 +173,7 @@ Stellar Development Foundation · SCF #12 · SCF #42 · Meridian 2025
 
 **Ready to build on Stellar without building the data layer?**
 
-Obsrvr APIs, Prism, and compliance products are available today through early access.
+Obsrvr APIs and Prism are available through early access. Compliance workflows are in design with early teams.
 
 [ Request access ]  [ Contact sales ]
 
@@ -283,7 +283,7 @@ Prism is free to use. API access is available through early access.
 
 Skip the indexing, skip the XDR decoding, skip the infrastructure. Obsrvr delivers structured Stellar and Soroban data through REST APIs that work the way developers expect.
 
-[ Request access ]  [ View API reference ]
+[ Request access ]  [ View API reference ](https://docs.withobsrvr.com/docs/lake/api/overview)
 
 ---
 
@@ -295,19 +295,29 @@ Turn any Stellar transaction hash into a structured, human-readable summary. Wor
 
 **Request:**
 ```
-GET /api/v1/transactions/{hash}/interpret
+GET /api/v1/silver/tx/{hash}/semantic
 ```
 
 **Response:**
 ```json
 {
-  "summary": "Alice swapped 100 USDC for 412 XLM on Soroswap",
-  "actor": "GABC...",
-  "action": "swap",
-  "protocol": "soroswap",
-  "assets_in": [{"code": "USDC", "amount": "100"}],
-  "assets_out": [{"code": "XLM", "amount": "412"}],
-  "confidence": 0.98
+  "transaction": {
+    "tx_hash": "abc...9f4e",
+    "ledger_sequence": 55812406,
+    "successful": true
+  },
+  "classification": {
+    "tx_type": "swap",
+    "confidence": "high"
+  },
+  "assets": {
+    "sent": {"amount": "100", "asset": "USDC"},
+    "received": {"amount": "412", "asset": "XLM"}
+  },
+  "legacy_summary": {
+    "description": "Swap 100 USDC for 412 XLM",
+    "type": "swap"
+  }
 }
 ```
 
@@ -321,8 +331,8 @@ Query current and historical token state for any Stellar address. Classic assets
 
 **Request:**
 ```
-GET /api/v1/accounts/{address}/balances
-GET /api/v1/accounts/{address}/transfers?from=2025-01-01
+GET /api/v1/silver/accounts/{id}/balances
+GET /api/v1/silver/transfers?from_account={address}&start_time=2025-01-01T00:00:00Z
 ```
 
 **Who uses it:** Wallets, portfolio trackers, DeFi dashboards, tax reporting tools.
@@ -335,9 +345,9 @@ Query Soroban contract activity: call graphs, function-level analytics, caller/c
 
 **Request:**
 ```
-GET /api/v1/contracts/{id}/callers
-GET /api/v1/contracts/{id}/functions
-GET /api/v1/contracts/{id}/analytics?period=24h
+GET /api/v1/silver/contracts/{id}/callers
+GET /api/v1/silver/contracts/{id}/interface
+GET /api/v1/silver/contracts/{id}/analytics
 ```
 
 **Who uses it:** Protocol teams monitoring their own contracts. Explorers. Analytics tools building DeFi dashboards.
@@ -357,14 +367,15 @@ Four-item benefit grid:
 
 ## Pricing
 
-Transparent, usage-based. No hidden fees, no enterprise-only features.
+Transparent starting points. Custom quotes where the work is custom.
 
 | Tier | Monthly | Includes |
 |---|---|---|
 | **Launch** | ~$99 base + usage | Pay-as-you-go for early builders |
-| **Data Access** | $1,800 flat | Unlimited API calls, you build processors |
-| **Managed** | $5,500 flat | Unlimited + 2-3 custom processors built by Obsrvr |
-| **BYOC Managed** | $3,500 + infra | Run in your own cloud; we operate it |
+| **Builder** | $499 | 10M API calls, RPC, Horizon, Lake REST, limited DuckLake SQL |
+| **Data Access** | $1,800 | 50M API calls, full DuckLake SQL, business-hours support |
+| **Managed** | $5,500 | High-volume usage, scoped custom processor development, priority support |
+| **BYOC Managed** | From $3,500 + infra + setup | Run in your own cloud; we operate it |
 
 [ Contact sales for custom pricing →](/contact)
 
@@ -388,9 +399,9 @@ API access is available through early access. Most integrations are live within 
 
 **Stablecoin flow intelligence for Stellar.**
 
-Track USDC, EURC, and issuer-controlled assets across Stellar with complete audit lineage, counterparty analysis, and sanctions screening workflows built in.
+Obsrvr indexes every stablecoin transfer on Stellar with full lineage, counterparty context, and ledger traceability. We're working with a small number of compliance teams to define the right workflows and reporting surface. If you need audit-ready stablecoin data on Stellar, let's talk.
 
-[ Request a demo ]  [ Download overview ]
+[ Request a demo ]
 
 ---
 
@@ -404,34 +415,6 @@ This page speaks to AML officers, not developers. Vocabulary is compliance-first
 - On-ramp and exchange compliance teams operating on Stellar
 - Financial services firms with Stellar exposure needing SAR-ready audit trails
 - Regulators and analysts studying Stellar's stablecoin activity
-
----
-
-## What you get
-
-Four-card grid:
-
-### Flow monitoring
-Track every stablecoin transfer across Stellar with issuer, counterparty, amount, and protocol context. Historical replay available for investigations.
-
-### Counterparty analysis
-Identify large holders, frequent counterparties, and unusual flow patterns. Address labeling for known entities, exchanges, and protocols.
-
-### Sanctions screening
-Cross-reference addresses against OFAC SDN and other sanctions lists. Configurable screening rules with alert workflows.
-
-### Audit-ready exports
-Every data point carries full lineage back to its source ledger. CSV, PDF, and API exports formatted for regulatory submissions.
-
----
-
-## How it works
-
-Three-step visual:
-
-1. **Connect.** We provide secure access to the Obsrvr Compliance dashboard and APIs. No infrastructure for your team to operate.
-2. **Monitor.** Real-time alerts on flow patterns you define. Dashboards for daily oversight. Historical queries for investigations.
-3. **Export.** Audit-ready reports and raw data exports at any time, formatted for internal review or regulatory submission.
 
 ---
 
@@ -460,7 +443,7 @@ Unlike hosted-only competitors, Obsrvr offers options for direct SQL access to t
 
 **See what your stablecoin exposure looks like on Stellar.**
 
-Compliance demos are scheduled in 30-minute blocks. We'll walk through your specific assets, show you the dashboard, and discuss pricing.
+Compliance demos are scheduled in 30-minute blocks. We'll walk through your specific assets, discuss your reporting requirements, and show you what the data actually looks like.
 
 [ Request a demo ]
 
@@ -474,9 +457,9 @@ Compliance demos are scheduled in 30-minute blocks. We'll walk through your spec
 
 **The Obsrvr data platform.**
 
-Every Obsrvr product — Prism, the APIs, the compliance tools — is built on a single data platform that ingests every Stellar ledger, decodes every Soroban event, and maintains canonical tables for everything on-chain.
+Prism, the APIs, and our compliance research are built on a single data platform that ingests every Stellar ledger, decodes every Soroban event, and maintains canonical tables for everything on-chain.
 
-[ View technical architecture ]  [ Read the Lake whitepaper ]
+[ View technical architecture ]  [ View documentation ]
 
 ---
 
@@ -524,7 +507,7 @@ Predictable costs. SLA-backed availability. Documented schemas. Versioned APIs. 
 
 **The core is open.**
 
-nebu and flowctl are open-source and freely available. Self-host as much as you want. Pay only for the managed platform, the compliance products, and the hosted APIs.
+nebu and flowctl are open-source and freely available. Self-host as much as you want. Pay only for the managed platform, hosted APIs, and scoped compliance data work.
 
 Links out to GitHub repos.
 
@@ -550,15 +533,17 @@ Reserve space for future logos: "Join these teams building on Obsrvr" with a con
 
 # /pricing
 
-Stripe-style transparent pricing page. The four tiers from /products/apis, plus the nodes pricing, plus contact-sales for compliance and enterprise.
+Transparent starting points with five platform plans, plus nodes pricing and contact-sales for compliance and enterprise.
 
-| | Launch | Data Access | Managed | BYOC Managed |
-|---|---|---|---|---|
-| Monthly | ~$99 + usage | $1,800 flat | $5,500 flat | $3,500 + infra |
-| API calls | Metered | Unlimited | Unlimited | Unlimited |
-| Custom processors | — | Build your own | 2-3 included | Build your own |
-| Support | Community | Business hours | Priority | Priority |
-| SLA | — | 99.5% | 99.9% | 99.9% |
+| Feature | Launch | Builder | Data Access | Managed | BYOC Managed |
+|---|---|---|---|---|---|
+| Monthly | ~$99 + usage | $499 | $1,800 | $5,500 | From $3,500 + infra + setup |
+| API calls | Metered | 10M included | 50M included, fair-use beyond | High-volume, fair-use beyond | High-volume, deployment-scoped |
+| Custom processors | — | — | Build your own | 2-3 scoped, standard complexity | Build your own or scope separately |
+| Direct SQL access | — | Limited | Full DuckLake | Full DuckLake | Full DuckLake |
+| MCP server | Shared | Shared | Dedicated | Dedicated | Dedicated or deployment-scoped |
+| Support | Community | Email, best-effort | Business hours | Priority | Priority |
+| Availability | — | — | 99% target | 99% target, SLA by contract | Scoped by deployment |
 
 Separate section for Nodes:
 
@@ -570,7 +555,7 @@ Separate section for Nodes:
 | Complete Stack | $3,299 |
 | Validator Maintenance-only | $599 |
 
-Compliance pricing: "Contact sales. Compliance plans are priced based on data volume and required features."
+Compliance pricing: contact sales. We are currently shaping compliance workflows with early teams. Pricing is scoped to assets, reporting requirements, and the right access model.
 
 ---
 

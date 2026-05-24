@@ -24,8 +24,8 @@ export function Segments({ segmentStyle }) {
       key: "compliance",
       eyebrow: "For compliance and financial services",
       title: "Audit-ready stablecoin flow intelligence.",
-      body: "Track USDC, EURC, and issuer-controlled assets across Stellar with full lineage, counterparty analysis, and sanctions screening. Built for AML officers at issuers, exchanges, and on-ramps.",
-      cta: "Explore Compliance",
+      body: "We're working with compliance teams to define audit-ready stablecoin data workflows for Stellar. If you're responsible for AML, reporting, or regulatory analysis, we'd like to hear what you need.",
+      cta: "Join the compliance waitlist",
       href: "/compliance",
       artifact: <SegArtifactCompliance />,
     },
@@ -69,15 +69,14 @@ function SegArtifactApi() {
     <div className="sa sa-api">
       <div className="sa-head">
         <span className="method">GET</span>
-        <span className="path">/v1/transactions/<span className="m">abc…9f4e</span>/interpret</span>
+        <span className="path">/api/v1/silver/tx/<span className="m">abc…9f4e</span>/semantic</span>
       </div>
       <pre><code>
 <span className="p">{"{"}</span>{"\n"}
-{"  "}<span className="k">"summary"</span>: <span className="s">"Alice swapped 100 USDC</span>{"\n"}
-{"             "}<span className="s">for 412 XLM on Soroswap"</span>,{"\n"}
-{"  "}<span className="k">"action"</span>:   <span className="s">"swap"</span>,{"\n"}
-{"  "}<span className="k">"protocol"</span>: <span className="s">"soroswap"</span>,{"\n"}
-{"  "}<span className="k">"confidence"</span>: <span className="n">0.98</span>{"\n"}
+{"  "}<span className="k">"classification"</span>: {"{"}<span className="k">"tx_type"</span>: <span className="s">"swap"</span>{"}"},{"\n"}
+{"  "}<span className="k">"assets"</span>: {"{"}<span className="k">"sent"</span>: <span className="s">"100 USDC"</span>,{"\n"}
+{"             "}<span className="k">"received"</span>: <span className="s">"412 XLM"</span>{"}"},{"\n"}
+{"  "}<span className="k">"legacy_summary"</span>: {"{"}<span className="k">"type"</span>: <span className="s">"swap"</span>{"}"}{"\n"}
 <span className="p">{"}"}</span>
       </code></pre>
     </div>
@@ -116,8 +115,8 @@ function SegArtifactCompliance() {
   return (
     <div className="sa sa-comp">
       <div className="sa-head">
-        <span>USDC · 24h flow</span>
-        <span className="status"><span className="dot"></span>2 flags</span>
+        <span>USDC · lineage preview</span>
+        <span className="status"><span className="dot"></span>in design</span>
       </div>
       <div className="sa-spark">
         <svg viewBox="0 0 200 56" preserveAspectRatio="none">
@@ -134,12 +133,12 @@ function SegArtifactCompliance() {
       </div>
       <div className="sa-flags">
         <div className="sa-flag">
-          <span className="sev">HIGH</span>
-          <span className="msg">OFAC-listed addr → USDC issuer · 120k</span>
+          <span className="sev">LEDGER</span>
+          <span className="msg">Transfer traced to operation and account lineage</span>
         </div>
         <div className="sa-flag medium">
-          <span className="sev">MED</span>
-          <span className="msg">Velocity anomaly · GCP…A12 · +340%</span>
+          <span className="sev">INPUT</span>
+          <span className="msg">Workflow requirements from early compliance teams</span>
         </div>
       </div>
     </div>

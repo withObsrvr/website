@@ -52,8 +52,8 @@ function ArchDiagram() {
         <div className="arch-label" style={{marginBottom: '8px'}}>Surfaces</div>
         <div className="arch-layer">
           <div className="arch-node accent"><div className="t">Prism</div><div className="s">explorer</div></div>
-          <div className="arch-node accent"><div className="t">APIs</div><div className="s">REST / MCP</div></div>
-          <div className="arch-node accent"><div className="t">Compliance</div><div className="s">dashboard</div></div>
+          <div className="arch-node accent"><div className="t">APIs</div><div className="s">REST / MCP beta</div></div>
+          <div className="arch-node accent"><div className="t">Compliance</div><div className="s">in design</div></div>
         </div>
       </div>
       <div className="arch-connector"></div>

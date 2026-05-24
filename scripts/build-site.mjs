@@ -9,6 +9,7 @@ const pages = {
   apis: ['shared.jsx', 'apis.jsx'],
   compliance: ['shared.jsx', 'compliance.jsx'],
   prism: ['shared.jsx', 'prism.jsx'],
+  contact: ['shared.jsx', 'contact.jsx'],
 };
 
 const entryDir = path.join('tmp', 'site-entries');

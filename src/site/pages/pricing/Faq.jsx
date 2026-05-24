@@ -2,21 +2,23 @@
 
 export function Faq() {
   const items = [
-    { q: "What's the difference between Data Access and Managed?", a: "Data Access gives you the full lake and unlimited APIs — you build custom processors yourself. Managed adds 2–3 custom processors our team builds and maintains, plus priority support." },
-    { q: "Can I switch tiers as we scale?", a: "Yes. Launch → Data Access → Managed is a smooth upgrade path. Usage migrates with you; the API surface doesn't change." },
-    { q: "How does BYOC Managed work?", a: "You own the cloud account and pay infrastructure costs directly to AWS or GCP. We deploy and operate Obsrvr inside it. Your data never leaves your perimeter." },
-    { q: "Is the open source platform free forever?", a: "Yes. nebu and flowctl are MIT-licensed and will always be free to self-host. You pay us only when you want us to run it." },
-    { q: "Do you offer annual pricing?", a: "Annual commits get ~15% off on Data Access and Managed tiers. Contact sales for details." },
+    { q: "Will my bill spike unexpectedly?", a: "Builder, Data Access, Managed, and BYOC have fixed monthly commitments. Launch is the usage-based plan, which is why it is best for prototyping and exploration." },
+    { q: "Will I get throttled without warning?", a: "No. Fair-use limits exist to catch runaway loops and abnormal traffic patterns, not normal growth. If your usage consistently exceeds your tier, we'll talk to you first." },
+    { q: "Do I have to re-integrate when I upgrade?", a: "No. The API surface is the same across tiers. Launch → Builder → Data Access → Managed is the normal path, and your code does not change." },
+    { q: "What's the difference between Builder and Data Access?", a: "Builder is for apps using RPC, Horizon, and Lake REST at real volume. Data Access adds full DuckLake SQL access, more included requests, business-hours support, and a 99% availability target." },
+    { q: "What's the difference between Data Access and Managed?", a: "Data Access gives you decoded Stellar data to query yourself. Managed adds scoped custom processor development and operations when you want Obsrvr to build and run the data product for you." },
+    { q: "Is the open source version really free?", a: "Yes. nebu and flowctl are MIT-licensed and remain free to self-host. You pay Obsrvr when you want us to run the platform or build processors for you." },
+    { q: "Do you offer annual pricing?", a: "Annual commitments get about 15% off on Data Access and Managed tiers. Contact sales for details." },
   ];
   return (
     <section className="pricing-faq">
       <div className="container">
         <div style={{maxWidth: '680px'}}>
-          <span className="eyebrow">FAQ</span>
-          <h2 className="h2" style={{marginTop: '16px'}}>Common questions.</h2>
+          <span className="eyebrow">Will this get annoying?</span>
+          <h2 className="h2" style={{marginTop: '16px'}}>The practical worries, answered.</h2>
         </div>
         <div className="faq-grid">
-          <p className="lead">Still have questions? The team answers enterprise-pricing questions in under a business day.</p>
+          <p className="lead">Pricing should tell you what you get, when you need to upgrade, and whether your team will get surprised later.</p>
           <div>
             {items.map((it, i) => (
               <div className="faq-item" key={i}>

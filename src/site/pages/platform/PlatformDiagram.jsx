@@ -21,8 +21,8 @@ export function PlatformDiagram() {
             <div className="plat-nodes">
               <div className="plat-node accent"><div className="n">Prism</div><div className="s">block explorer</div></div>
               <div className="plat-node accent"><div className="n">REST APIs</div><div className="s">interpretation · balances · contract</div></div>
-              <div className="plat-node accent"><div className="n">MCP server</div><div className="s">agentic access</div></div>
-              <div className="plat-node accent"><div className="n">Compliance</div><div className="s">dashboards · exports</div></div>
+              <div className="plat-node accent"><div className="n">MCP server</div><div className="s">beta access</div></div>
+              <div className="plat-node accent"><div className="n">Compliance</div><div className="s">workflow design</div></div>
               <div className="plat-node"><div className="n">DuckLake SQL</div><div className="s">direct query</div></div>
               <div className="plat-node"><div className="n">nebu</div><div className="s">stream pipes</div></div>
             </div>
@@ -40,7 +40,7 @@ export function PlatformDiagram() {
               <div className="plat-node"><div className="n">Interpretation</div><div className="s">tx → human summary</div></div>
               <div className="plat-node"><div className="n">Protocol tagging</div><div className="s">soroswap · blend · aquarius</div></div>
               <div className="plat-node"><div className="n">Enrichment</div><div className="s">memos · counterparties · USD</div></div>
-              <div className="plat-node"><div className="n">Risk scoring</div><div className="s">sanctions · velocity</div></div>
+              <div className="plat-node"><div className="n">Policy research</div><div className="s">issuer-defined patterns</div></div>
               <div className="plat-node"><div className="n">Lineage</div><div className="s">row → source ledger</div></div>
             </div>
           </div>

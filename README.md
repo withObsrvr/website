@@ -20,6 +20,7 @@ Main routes:
 - `/apis`
 - `/compliance`
 - `/prism`
+- `/contact`
 
 ## Commands
 
@@ -55,6 +56,18 @@ MAX_DIFF_RATIO=0.01
 PIXEL_THRESHOLD=0.1
 VISUAL_DIFF_DIR=tmp/visual-diff
 APP_URL=http://localhost:8080   # use an already-running app instead of spawning go run
+```
+
+## Vercel contact form
+
+The `/contact` page posts to the Vercel Serverless Function at `/api/contact`, which sends through Mailgun. Configure these environment variables in Vercel:
+
+```text
+MAILGUN_API_KEY=...
+MAILGUN_DOMAIN=mg.withobsrvr.com
+MAILGUN_REGION=US
+CONTACT_FROM_EMAIL="Obsrvr <postmaster@mg.withobsrvr.com>"
+CONTACT_TO_EMAIL=hello@withobsrvr.com
 ```
 
 ## Stack

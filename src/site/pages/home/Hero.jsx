@@ -68,7 +68,7 @@ function HeroVisual() {
       latency: "5.2s",
       eps: "129 events / sec",
       rows: [
-        { tag: "SCREEN", coral: true, desc: <><b>Flag</b> — inflow from OFAC-watchlisted addr to USDC issuer</>, ts: "14:34:02" },
+        { tag: "LINEAGE", coral: true, desc: <><b>USDC</b> issuer flow traced across 4 operations</>, ts: "14:34:02" },
         { tag: "TRANSFER", desc: <><b>120,000 USDC</b> cross-account settlement, 4-hop trace</>, ts: "14:33:59" },
         { tag: "PATH_PAY", desc: <><b>USDC → XLM → yXLM</b> atomic path, 0.02% slippage</>, ts: "14:33:56" },
         { tag: "CONTRACT", desc: <>Blend <b>supply_collateral</b> 50,000 USDC</>, ts: "14:33:53" },
