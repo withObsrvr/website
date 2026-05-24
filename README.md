@@ -66,7 +66,7 @@ The `/contact` page posts to the Vercel Serverless Function at `/api/contact`, w
 MAILGUN_API_KEY=...
 MAILGUN_DOMAIN=mg.withobsrvr.com
 MAILGUN_REGION=US
-CONTACT_FROM_EMAIL="Obsrvr <postmaster@mg.withobsrvr.com>"
+CONTACT_FROM_EMAIL=Obsrvr <postmaster@mg.withobsrvr.com>
 CONTACT_TO_EMAIL=hello@withobsrvr.com
 ```
 

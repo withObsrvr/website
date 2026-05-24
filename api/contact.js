@@ -18,6 +18,11 @@ function clamp(value, max) {
   return value.length > max ? value.slice(0, max) : value;
 }
 
+function envValue(key) {
+  const value = process.env[key] || "";
+  return value.trim().replace(/^['\"]|['\"]$/g, "");
+}
+
 module.exports = async function contactHandler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -53,17 +58,17 @@ module.exports = async function contactHandler(req, res) {
   }
 
   const requiredEnv = ["MAILGUN_API_KEY", "MAILGUN_DOMAIN", "CONTACT_FROM_EMAIL", "CONTACT_TO_EMAIL"];
-  const missingEnv = requiredEnv.filter((key) => !process.env[key]);
+  const missingEnv = requiredEnv.filter((key) => !envValue(key));
   if (missingEnv.length) {
     console.error(`Missing contact form environment variables: ${missingEnv.join(", ")}`);
     return sendJson(res, 500, { error: "Contact form is not configured." });
   }
 
-  const region = (process.env.MAILGUN_REGION || "US").toUpperCase();
+  const region = envValue("MAILGUN_REGION").toUpperCase() || "US";
   const baseUrl = MAILGUN_ENDPOINTS[region] || MAILGUN_ENDPOINTS.US;
   const params = new URLSearchParams();
-  params.append("from", process.env.CONTACT_FROM_EMAIL);
-  params.append("to", process.env.CONTACT_TO_EMAIL);
+  params.append("from", envValue("CONTACT_FROM_EMAIL"));
+  params.append("to", envValue("CONTACT_TO_EMAIL"));
   params.append("h:Reply-To", `${name} <${email}>`);
   params.append("subject", `New Obsrvr contact from ${name}`);
   params.append("text", [
@@ -76,10 +81,10 @@ module.exports = async function contactHandler(req, res) {
   ].join("\n"));
 
   try {
-    const response = await fetch(`${baseUrl}/v3/${process.env.MAILGUN_DOMAIN}/messages`, {
+    const response = await fetch(`${baseUrl}/v3/${envValue("MAILGUN_DOMAIN")}/messages`, {
       method: "POST",
       headers: {
-        Authorization: `Basic ${Buffer.from(`api:${process.env.MAILGUN_API_KEY}`).toString("base64")}`,
+        Authorization: `Basic ${Buffer.from(`api:${envValue("MAILGUN_API_KEY")}`).toString("base64")}`,
         "Content-Type": "application/x-www-form-urlencoded",
       },
       body: params.toString(),
