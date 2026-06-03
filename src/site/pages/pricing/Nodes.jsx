@@ -25,15 +25,11 @@ export function Nodes() {
                 <td className="price-cell">$799</td>
               </tr>
               <tr>
-                <td>Dedicated Horizon<div className="note">Isolated Horizon instance with unlimited throughput</div></td>
-                <td className="price-cell">$1,499</td>
+                <td>Validator Quorum<div className="note">Dedicated 3-node validator with quorum set management</div></td>
+                <td className="price-cell">$1,999</td>
               </tr>
               <tr>
-                <td>Validator Quorum<div className="note">Dedicated validator node with quorum set management</div></td>
-                <td className="price-cell">$1,499</td>
-              </tr>
-              <tr>
-                <td>Complete Stack<div className="note">RPC + Horizon + Validator, operated together</div></td>
+                <td>Complete Stack<div className="note">Dedicated RPC + Validator, operated together</div></td>
                 <td className="price-cell">$3,299</td>
               </tr>
               <tr>
@@ -47,4 +43,3 @@ export function Nodes() {
     </section>
   );
 }
-
