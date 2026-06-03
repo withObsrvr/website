@@ -25,6 +25,12 @@
         "description": "Stablecoin flow intelligence.",
         "href": "/compliance",
         "icon": "shield"
+      },
+      {
+        "title": "Validators",
+        "description": "Stellar validator operations.",
+        "href": "/validators",
+        "icon": "hex"
       }
     ],
     "links": [
@@ -45,6 +51,7 @@
           { "title": "Prism", "href": "/prism" },
           { "title": "APIs", "href": "/apis" },
           { "title": "Compliance", "href": "/compliance" },
+          { "title": "Validators", "href": "/validators" },
           { "title": "Platform", "href": "/platform" }
         ]
       },

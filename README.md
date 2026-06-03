@@ -20,6 +20,7 @@ Main routes:
 - `/apis`
 - `/compliance`
 - `/prism`
+- `/validators`
 - `/contact`
 
 ## Commands

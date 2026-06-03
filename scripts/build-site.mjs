@@ -9,6 +9,7 @@ const pages = {
   apis: ['shared.jsx', 'apis.jsx'],
   compliance: ['shared.jsx', 'compliance.jsx'],
   prism: ['shared.jsx', 'prism.jsx'],
+  validators: ['shared.jsx', 'validators.jsx'],
   contact: ['shared.jsx', 'contact.jsx'],
 };
 

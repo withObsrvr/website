@@ -29,6 +29,8 @@ func main() {
 		"/Compliance.html": "Compliance.html",
 		"/prism":           "Prism.html",
 		"/Prism.html":      "Prism.html",
+		"/validators":      "Validators.html",
+		"/Validators.html": "Validators.html",
 		"/contact":         "Contact.html",
 		"/Contact.html":    "Contact.html",
 	}

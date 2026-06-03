@@ -372,7 +372,7 @@ Transparent starting points. Custom quotes where the work is custom.
 | Tier | Monthly | Includes |
 |---|---|---|
 | **Launch** | ~$99 base + usage | Pay-as-you-go for early builders |
-| **Builder** | $499 | 10M API calls, RPC, Horizon, Lake REST, limited DuckLake SQL |
+| **Builder** | $499 | 10M API calls, RPC, Lake REST, limited DuckLake SQL |
 | **Data Access** | $1,800 | 50M API calls, full DuckLake SQL, business-hours support |
 | **Managed** | $5,500 | High-volume usage, scoped custom processor development, priority support |
 | **BYOC Managed** | From $3,500 + infra + setup | Run in your own cloud; we operate it |
@@ -496,7 +496,7 @@ SQL-queryable via DuckLake. REST APIs for applications. MCP server for agentic w
 Two-column:
 
 ### For builders
-Ship features in days, not quarters. Stop writing XDR decoders. Stop running Horizon. Stop debugging ingestion failures. Focus on your product.
+Ship features in days, not quarters. Stop writing XDR decoders. Stop debugging ingestion failures. Focus on your product.
 
 ### For operators
 Predictable costs. SLA-backed availability. Documented schemas. Versioned APIs. The kind of data infrastructure enterprise teams expect.
@@ -550,12 +550,11 @@ Separate section for Nodes:
 | Service | Monthly |
 |---|---|
 | Dedicated RPC | $799 |
-| Dedicated Horizon | $1,499 |
-| Validator Quorum | $1,499 |
+| Validator Quorum | $1,999 |
 | Complete Stack | $3,299 |
 | Validator Maintenance-only | $599 |
 
-Compliance pricing: contact sales. We are currently shaping compliance workflows with early teams. Pricing is scoped to assets, reporting requirements, and the right access model.
+Compliance pricing: contact sales. Plans are scoped to your assets, reporting requirements, and the right access model.
 
 ---
 
